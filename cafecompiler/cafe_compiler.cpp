@@ -994,8 +994,15 @@ static void FillPixelRegisters(const r600_pipe_shader &pipe_shader, GX2PixelShad
    }
    output.regs.num_spi_ps_input_cntl = shader.ninput;
    output.regs.cb_shader_mask = shader.ps_color_export_mask;
-   output.regs.cb_shader_control =
-      S_028808_MULTIWRITE_ENABLE(shader.nr_ps_color_exports > 1) | 1;
+   /* CB_SHADER_CONTROL: bit i enables render target i (RT0_ENABLE..
+    * RT7_ENABLE), not CB_COLOR_CONTROL's fog and multiwrite bits. One bit
+    * per target the shader exports to (four mask bits per target). */
+   uint32_t render_targets = 0;
+   for (unsigned i = 0; i < 8; ++i) {
+      if ((shader.ps_color_export_mask >> (4 * i)) & 0xf)
+         render_targets |= 1u << i;
+   }
+   output.regs.cb_shader_control = render_targets ? render_targets : 1;
 
    bool depth_export = false;
    bool stencil_export = false;
