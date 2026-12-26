@@ -1013,7 +1013,7 @@ void CafeGLSLCompiler::GetPixelShaderRegs(PSRegs& psRegs)
 		if ((rshader->ps_color_export_mask >> (4 * i)) & 0xf)
 			render_targets |= 1u << i;
 	}
-	psRegs.cb_shader_control = render_targets ? render_targets : 1;
+	psRegs.cb_shader_control = render_targets;
 	// more fields todo ?
     /* db_shader_control */
 	psRegs.db_shader_control = 0;

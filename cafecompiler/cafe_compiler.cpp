@@ -1002,7 +1002,7 @@ static void FillPixelRegisters(const r600_pipe_shader &pipe_shader, GX2PixelShad
       if ((shader.ps_color_export_mask >> (4 * i)) & 0xf)
          render_targets |= 1u << i;
    }
-   output.regs.cb_shader_control = render_targets ? render_targets : 1;
+   output.regs.cb_shader_control = render_targets;
 
    bool depth_export = false;
    bool stencil_export = false;
